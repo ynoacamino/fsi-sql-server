@@ -1,0 +1,19 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=TuPasswordSeguro123!
+    ports:
+      - "1433:1433"
+    restart: unless-stopped
+
+  initdb:
+    image: mcr.microsoft.com/mssql-tools
+    depends_on:
+      - sqlserver
+    volumes:
+      - ./init:/init
+    entrypoint: >
+      /opt/mssql-tools/bin/sqlcmd -S sqlserver -U sa -P TuPasswordSeguro123! -i /init/init.sql
